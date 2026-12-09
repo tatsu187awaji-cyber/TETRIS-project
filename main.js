@@ -75,12 +75,37 @@ let animationId = null;
 const updateScore = () => updateScoreElement(gameState);
 const resetLock = () => {};
 
-// --- スコア保存・読み込み ---
-function saveScore(score) {
-  const scores = JSON.parse(localStorage.getItem("tetrisScores") || "[]");
-  scores.push({ score, date: new Date().toLocaleDateString("ja-JP") });
-  scores.sort((a, b) => b.score - a.score);
-  localStorage.setItem("tetrisScores", JSON.stringify(scores.slice(0, 5))); // 上位5件だけ保存
+// --- スコアAPI連携 ---
+const API_BASE_URL = "http://localhost:3000";
+
+async function submitScore(name, score) {
+  const res = await fetch(`${API_BASE_URL}/scores`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, score }),
+  });
+  if (!res.ok) throw new Error("failed to submit score");
+  return res.json();
+}
+
+async function fetchRanking() {
+  const scoreList = document.getElementById("scoreList");
+  try {
+    const res = await fetch(`${API_BASE_URL}/scores`);
+    if (!res.ok) throw new Error("failed to fetch ranking");
+    const scores = await res.json();
+    scoreList.innerHTML = scores
+      .map(
+        (s, i) =>
+          `<li style="display:flex; justify-content:space-between; ${i === 0 ? "color:#FFD700;font-weight:bold;" : ""}">
+            <span>${i + 1},　${s.name}</span>
+            <span>${s.score}</span>
+          </li>`,
+      )
+      .join("");
+  } catch (err) {
+    scoreList.innerHTML = "<li>ランキングの取得に失敗しました</li>";
+  }
 }
 
 // --- 3. ゲームオーバー表示 ---
@@ -88,21 +113,17 @@ function showGameOver() {
   isPaused = true;
   gameStarted = false;
 
-  saveScore(gameState.score);
-
   document.getElementById("finalScore").textContent = gameState.score;
 
-  const scores = JSON.parse(localStorage.getItem("tetrisScores") || "[]");
-  document.getElementById("scoreList").innerHTML = scores
-    .slice(0, 5)
-    .map(
-      (s, i) =>
-       `<li style="display:flex; justify-content:space-between; ${i === 0 ? "color:#FFD700;font-weight:bold;" : ""}">
-          <span>${i + 1},　${s.score}</span>
-          <span>${s.date}</span>
-        </li>`,
-    )
-    .join("");
+  const nameInput = document.getElementById("playerName");
+  const submitButton = document.getElementById("submitScoreButton");
+  const submitStatus = document.getElementById("submitStatus");
+  nameInput.value = "";
+  nameInput.disabled = false;
+  submitButton.disabled = false;
+  submitStatus.textContent = "";
+
+  fetchRanking();
 
   document.getElementById("scoreBoard").style.display = "block";
 }
@@ -340,4 +361,31 @@ document.getElementById("retryButton").addEventListener("click", () => {
 
 document.getElementById("titleFromScore").addEventListener("click", () => {
   returnToTitleFromScoreBoard();
+});
+
+// --- 10. スコア送信ボタンの処理 ---
+document.getElementById("submitScoreButton").addEventListener("click", async () => {
+  const nameInput = document.getElementById("playerName");
+  const submitButton = document.getElementById("submitScoreButton");
+  const submitStatus = document.getElementById("submitStatus");
+  const name = nameInput.value.trim();
+
+  if (!name) {
+    submitStatus.textContent = "名前を入力してください";
+    return;
+  }
+
+  nameInput.disabled = true;
+  submitButton.disabled = true;
+  submitStatus.textContent = "送信中...";
+
+  try {
+    await submitScore(name, gameState.score);
+    submitStatus.textContent = "送信しました";
+    await fetchRanking();
+  } catch (err) {
+    submitStatus.textContent = "送信に失敗しました";
+    nameInput.disabled = false;
+    submitButton.disabled = false;
+  }
 });
