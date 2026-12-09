@@ -17,25 +17,25 @@
 
 .score-board-title {
   font-family: 'Doto', sans-serif;
-  font-size: 80px;
+  font-size: clamp(32px, 9vw, 80px);
   color: #00eeff;
   text-shadow: 0 0 10px rgba(0, 238, 255, 0.5);
   margin-top: 1px;
-  margin-bottom: -1rem;
+  margin-bottom: -0.2em;
 }
 
 .score-board-subtitle {
   font-family: 'DotGothic16', sans-serif;
-  font-size: 30px;
+  font-size: clamp(14px, 4vw, 30px);
   color: #ffaa00;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.8em;
 }
 
 .score-font {
   font-family: 'Doto', sans-serif;
-  font-size: 30px;
+  font-size: clamp(14px, 4vw, 30px);
   color: #fff;
-  margin-top: -1rem;
+  margin-top: -0.6em;
   margin-bottom: 0;
 }
 
@@ -44,11 +44,16 @@
   margin: 10px 0;
 }
 
+.score-board-heading {
+  margin: 6px 0;
+  font-size: clamp(12px, 3.5vw, 21px);
+}
+
 .score-list {
   text-align: left;
   padding-left: 28px;
   margin: 8px 0;
-  font-size: 20px;
+  font-size: clamp(12px, 3.5vw, 20px);
 }
 
 .score-submit {
@@ -59,15 +64,15 @@
 }
 
 .score-name-input {
-  width: 100px;
+  width: clamp(100px, 30vw, 200px);
   font-family: "DotGothic16", sans-serif;
-  font-size: 20px;
+  font-size: clamp(12px, 3.5vw, 20px);
   padding: 4px 6px;
   box-sizing: border-box;
 }
 
 .score-submit-status {
-  font-size: 20px;
+  font-size: clamp(12px, 3.5vw, 20px);
   color: #ffaa00;
   margin: 4px 0 0;
   min-height: 1.2em;

@@ -2,7 +2,7 @@
   color: white;
   background-color: transparent;
   padding: 8px 16px;
-  font-size: 21px;
+  font-size: clamp(12px, 3.5vw, 21px);
   cursor: pointer;
   font-family: 'Doto', sans-serif;
   margin-top: 20px;

@@ -229,6 +229,8 @@ setupControls({
     playerReset(arena, pieceBag, gameState);
     updateScore();
 
+    gameStarted = true;
+
     // ポーズ中だった場合はゲームを再開
     if (isPaused) {
       isPaused = false;
