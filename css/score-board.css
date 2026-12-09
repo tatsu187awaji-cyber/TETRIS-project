@@ -1,7 +1,10 @@
 .score-board {
   display: none;
-  position: absolute;
+  position: fixed;
   inset: 0;
+  width: 60%;
+  max-width: calc(100% - 32px);
+  margin: 0 auto;
   background: rgba(0, 0, 0, 0.88);
   color: white;
   overflow-y: auto;
@@ -9,11 +12,12 @@
   text-align: center;
   padding: 16px;
   box-sizing: border-box;
+  z-index: 1000;
 }
 
 .score-board-title {
   font-family: 'Doto', sans-serif;
-  font-size: 2rem;
+  font-size: 80px;
   color: #00eeff;
   text-shadow: 0 0 10px rgba(0, 238, 255, 0.5);
   margin-top: 1px;
@@ -22,14 +26,14 @@
 
 .score-board-subtitle {
   font-family: 'DotGothic16', sans-serif;
-  font-size: 1rem;
+  font-size: 30px;
   color: #ffaa00;
   margin-bottom: 1.5rem;
 }
 
 .score-font {
   font-family: 'Doto', sans-serif;
-  font-size: 1.2rem;
+  font-size: 30px;
   color: #fff;
   margin-top: -1rem;
   margin-bottom: 0;
@@ -44,7 +48,7 @@
   text-align: left;
   padding-left: 28px;
   margin: 8px 0;
-  font-size: 13px;
+  font-size: 20px;
 }
 
 .score-submit {
@@ -57,13 +61,13 @@
 .score-name-input {
   width: 100px;
   font-family: "DotGothic16", sans-serif;
-  font-size: 13px;
+  font-size: 20px;
   padding: 4px 6px;
   box-sizing: border-box;
 }
 
 .score-submit-status {
-  font-size: 11px;
+  font-size: 20px;
   color: #ffaa00;
   margin: 4px 0 0;
   min-height: 1.2em;

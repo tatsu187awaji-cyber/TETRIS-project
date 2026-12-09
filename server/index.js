@@ -9,7 +9,7 @@ app.use(cors());
 app.use(express.json());
 
 const MAX_NAME_LENGTH = 20;
-const TOP_N = 10;
+const TOP_N = 5;
 
 app.get("/", (req, res) => {
   res.json({ status: "ok" });
