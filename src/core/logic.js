@@ -63,7 +63,7 @@ export function getTSpinType(player, arena) {
     let filled = 0;
 
     for (const [x, y] of corners) {
-        if (!arena[y] || !arena[y][x] || arena[y][x] !== 0) {
+        if (!arena[y] || arena[y][x] === undefined || arena[y][x] !== 0) {
             filled++;
         }
     }
