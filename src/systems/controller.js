@@ -17,6 +17,10 @@ export function setupControls({
 }) {
   // --- 1. キーボード操作 ---
   document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") {
+      return;
+    }
+
     switch (e.key) {
       case "ArrowLeft":
         onMove(-1);
