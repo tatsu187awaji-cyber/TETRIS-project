@@ -1,8 +1,18 @@
+.scale-wrapper {
+  width: 100%;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
 .main-container {
   display: flex;
   justify-content: center;
   align-items: flex-start;
   gap: 40px;
+  transform-origin: top center;
+  flex-shrink: 0;
 }
 
 .left-block,
@@ -17,4 +27,31 @@
 
 .right-block {
   margin-top: 5%;
+}
+
+@media (max-width: 600px) {
+  .main-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 340px;
+    max-width: 100%;
+    gap: 0;
+  }
+
+  .right-block {
+    order: 1;
+    flex-basis: 100%;
+    margin-top: 0;
+  }
+
+  .center-block {
+    order: 2;
+    flex-basis: 100%;
+  }
+
+  .left-block {
+    order: 3;
+    flex-basis: 100%;
+    margin-top: 0;
+  }
 }

@@ -27,8 +27,10 @@ import {
   handleHold,
 } from "./src/systems/actions.js";
 import { spawnB2BAura } from "./src/effects/b2bEffect.js";
+import { setupResponsiveScale } from "./src/view/responsive.js";
 
 // --- 1. 初期化 (Contexts) ---
+setupResponsiveScale();
 const { canvas, context } = initCanvas("game");
 document.getElementById("scoreBoard").style.display = "none";
 const { canvas: holdCanvas, context: holdCtx } = initCanvas("hold");

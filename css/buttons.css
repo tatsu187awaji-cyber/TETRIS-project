@@ -64,7 +64,6 @@
 .move-buttons {
   bottom: 10px;
   display: flex;
-  margin-left: 10px;
   margin-top: 10px;
   gap: 20px;
 }
